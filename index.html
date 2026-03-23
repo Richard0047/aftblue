@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asia Future Trading - Strategic Blueprint</title>
+  <style>
+    :root {
+      --vp-c-brand: #3b82f6;
+      --vp-c-brand-hover: #2563eb;
+      --vp-c-brand-light: #93c5fd;
+      --vp-c-text-1: #213547;
+      --vp-c-text-2: #476582;
+      --vp-c-divider: #e2e8f0;
+      --vp-c-bg: #ffffff;
+      --vp-c-bg-mute: #f1f5f9;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--vp-c-text-1); background: var(--vp-c-bg); line-height: 1.55; font-size: 15px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+    .app { display: flex; flex-direction: column; min-height: 100vh; }
+    .hero {
+      padding: 90px 20px 56px;
+      text-align: center;
+      background: linear-gradient(180deg, var(--vp-c-bg-mute) 0%, var(--vp-c-bg) 100%);
+      border-bottom: 1px solid var(--vp-c-divider);
+    }
+    .hero-name { font-size: 1.75rem; font-weight: 700; background: linear-gradient(135deg, var(--vp-c-brand), var(--vp-c-brand-hover)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-text { font-size: 2.15rem; font-weight: 700; margin: 10px 0 8px; }
+    .hero-tagline { font-size: 1.05rem; color: var(--vp-c-text-2); margin-bottom: 22px; }
+    .hero-vision {
+      font-size: 0.86rem;
+      color: var(--vp-c-text-2);
+      margin: -10px auto 18px;
+      max-width: 960px;
+      line-height: 1.5;
+    }
+    .hero-image { max-width: 120px; margin: 0 auto 24px; }
+    .hero-image img { width: 100%; height: auto; }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .hero-actions a { display: inline-block; padding: 10px 20px; font-size: 0.95rem; font-weight: 500; text-decoration: none; border-radius: 8px; transition: all 0.2s; }
+    .hero-actions .theme-brand { background: var(--vp-c-brand); color: white; }
+    .hero-actions .theme-brand:hover { background: var(--vp-c-brand-hover); }
+    .hero-actions .theme-alt { border: 1px solid var(--vp-c-divider); color: var(--vp-c-text-1); background: var(--vp-c-bg); }
+    .hero-actions .theme-alt:hover { border-color: var(--vp-c-brand); color: var(--vp-c-brand); }
+    .features { padding: 44px 20px; max-width: 1152px; margin: 0 auto; }
+    .features-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .feature-card {
+      padding: 18px;
+      background: var(--vp-c-bg);
+      border: 1px solid var(--vp-c-divider);
+      border-radius: 10px;
+      transition: border-color 0.2s;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+    .feature-card:hover { border-color: var(--vp-c-brand-light); }
+    .feature-card h3 { font-size: 1.05rem; margin: 0 0 8px; }
+    .feature-card p { margin: 0; color: var(--vp-c-text-2); font-size: 0.88rem; line-height: 1.5; }
+    .footer { padding: 20px; text-align: center; color: #8b9eb7; font-size: 0.82rem; border-top: 1px solid var(--vp-c-divider); margin-top: auto; }
+    @media (max-width: 1200px) {
+      .features-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .features-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero-name">Asia Future Trading</div>
+      <h1 class="hero-text">Strategic Blueprint & Execution Framework</h1>
+      <p class="hero-tagline">Multi-Asset · Infrastructure · Web3 · Community</p>
+      <p class="hero-vision">
+        One Wallet. All Assets. Global Access.<br>
+        DTC（Direct-to-Consumer）	用户与社区增长<br>
+        APTAS（Platform-as-a-Service）	技术与基础设施输出<br>
+        Digital Finance（Web3）资产边界扩张 & Gamified Finance	交互创新与活跃
+      </p>
+      <div class="hero-image">
+        <img src="logo.png" alt="Logo" onerror="this.src='logo.svg';this.onerror=null">
+      </div>
+      <div class="hero-actions">
+        <a href="plan.html" class="theme-brand">进入战略与业务目录</a>
+        <a href="plan.html#Section1" class="theme-alt">进入执行摘要</a>
+      </div>
+    </header>
+
+    <section class="features">
+      <div class="features-grid">
+        <a href="plan.html#Section1" class="feature-card">
+          <h3>Section 1 · 执行摘要</h3>
+          <p>核心定义、四大能力整合与战略目标，明确平台的基本叙事与价值主张。</p>
+        </a>
+        <a href="plan.html#Section2" class="feature-card">
+          <h3>Section 2 · 定位与愿景</h3>
+          <p>平台定位、长期愿景与四层集成架构逻辑（用户层/执行层/基础设施层/资产层）。</p>
+        </a>
+        <a href="plan.html#Section3" class="feature-card">
+          <h3>Section 3 · 行业洞察与市场机会</h3>
+          <p>行业结构性转型与新兴增长引擎：IaaS 趋势、RWA、Web3 与游戏化金融参与。</p>
+        </a>
+        <a href="plan.html#Section4" class="feature-card">
+          <h3>Section 4 · 四大战略支柱</h3>
+          <p>交易网络、机构基础设施、链上链下资产连接与创新交易体验四大支柱。</p>
+        </a>
+        <a href="plan.html#Section5" class="feature-card">
+          <h3>Section 5 · 核心业务架构</h3>
+          <p>DTC、PTAS、Digital Finance 与 Gamified Finance 的分层设计与业务协同。</p>
+        </a>
+        <a href="plan.html#Section6" class="feature-card">
+          <h3>Section 6 · 商业模式与增长引擎</h3>
+          <p>多维收入流、增长公式与资金财务管理战略，支撑规模化与盈利能力。</p>
+        </a>
+        <a href="plan.html#Section7" class="feature-card">
+          <h3>Section 7 · 全球扩张与合规战略</h3>
+          <p>重点区域布局、技术投资、白标与 API 扩张及全球监管准入路径。</p>
+        </a>
+        <a href="plan.html#Section8" class="feature-card">
+          <h3>Section 8 · 未来展望与企业使命</h3>
+          <p>未来核心能力、企业使命与最终定位总结，统一长期战略方向。</p>
+        </a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Asia Future Trading · © 2026
+    </footer>
+  </div>
+</body>
+</html>

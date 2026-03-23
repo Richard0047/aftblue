@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asia Future Trading - Strategic Blueprint</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    :root {
+      --vp-c-brand: #3b82f6;
+      --vp-c-brand-hover: #2563eb;
+      --vp-c-text-1: #213547;
+      --vp-c-text-2: #476582;
+      --vp-c-text-3: #8b9eb7;
+      --vp-c-bg: #ffffff;
+      --vp-c-bg-soft: #f8fafc;
+      --vp-c-bg-mute: #f1f5f9;
+      --vp-c-divider: #e2e8f0;
+      --vp-custom-block-tip-bg: rgba(59, 130, 246, 0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--vp-c-text-1);
+      background: var(--vp-c-bg);
+      line-height: 1.65;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    .app { display: flex; flex-direction: column; min-height: 100vh; }
+    .top-bar { padding: 14px 20px; border-bottom: 1px solid var(--vp-c-divider); display: flex; align-items: center; gap: 14px; }
+    .top-bar a { color: var(--vp-c-brand); text-decoration: none; font-size: 0.83rem; }
+    .top-bar a:hover { text-decoration: underline; }
+    .lang-toggle { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--vp-c-divider);
+      background: var(--vp-c-bg);
+      color: var(--vp-c-text-2);
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn:hover { border-color: var(--vp-c-brand-light); color: var(--vp-c-brand); }
+    .lang-btn.active { border-color: var(--vp-c-brand); color: var(--vp-c-brand); }
+    .main-wrapper { display: flex; flex: 1; max-width: 1440px; margin: 0 auto; width: 100%; }
+    .sidebar { width: 272px; flex-shrink: 0; padding: 24px 0 92px 24px; border-right: 1px solid var(--vp-c-divider); }
+    .sidebar-nav { position: sticky; top: 20px; }
+    .sidebar-nav h2 { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--vp-c-text-3); margin: 0 0 10px; padding: 0 12px; }
+    .sidebar-nav ul { list-style: none; padding: 0; margin: 0; }
+    .sidebar-nav a { display: block; padding: 5px 10px; color: var(--vp-c-text-2); text-decoration: none; font-size: 0.83rem; border-radius: 6px; }
+    .sidebar-nav a:hover, .sidebar-nav a.active { color: var(--vp-c-brand); }
+    .sidebar-nav a:focus-visible { outline: 2px solid rgba(59, 130, 246, 0.35); outline-offset: 2px; }
+    .content { flex: 1; padding: 24px 40px 88px; min-width: 0; }
+    .markdown-body { max-width: 58rem; }
+    .markdown-body h1 { font-size: 1.95rem; margin: 0 0 16px; padding-bottom: 0.3em; border-bottom: 1px solid var(--vp-c-divider); scroll-margin-top: 24px; }
+    .markdown-body h2 { font-size: 1.45rem; margin: 26px 0 14px; padding-bottom: 0.28em; border-bottom: 1px solid var(--vp-c-divider); scroll-margin-top: 24px; }
+    .markdown-body h3 { font-size: 1.15rem; margin: 20px 0 10px; }
+    .markdown-body p { margin: 0 0 14px; }
+    .markdown-body ul, .markdown-body ol { margin: 0 0 14px; padding-left: 1.6em; }
+    .markdown-body ul li, .markdown-body ol li { line-height: 1.6; margin: 4px 0; }
+    .markdown-body blockquote { margin: 14px 0; padding: 10px 15px; color: var(--vp-c-text-2); border-left: 5px solid var(--vp-c-brand); background: var(--vp-custom-block-tip-bg); border-radius: 10px; }
+    .markdown-body table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
+    .markdown-body th, .markdown-body td { border: 1px solid var(--vp-c-divider); padding: 9px 10px; text-align: left; vertical-align: top; }
+    .markdown-body th { background: var(--vp-c-bg-mute); font-weight: 650; }
+    .markdown-body tr:hover { background: var(--vp-c-bg-soft); }
+    .markdown-body code { padding: 0.18em 0.42em; font-size: 0.86em; background: var(--vp-c-bg-mute); border-radius: 6px; }
+    .markdown-body pre { overflow-x: auto; padding: 14px; background: var(--vp-c-bg-mute); border-radius: 10px; margin: 14px 0; }
+    .markdown-body pre code { padding: 0; background: none; }
+    .markdown-body hr { border: none; border-top: 1px solid var(--vp-c-divider); margin: 22px 0; }
+    .markdown-body a { color: var(--vp-c-brand); text-decoration: none; }
+    .markdown-body a:hover { text-decoration: underline; }
+    .markdown-body img { max-width: 100%; height: auto; border-radius: 10px; }
+    .footer { padding: 20px; text-align: center; color: var(--vp-c-text-3); font-size: 0.82rem; border-top: 1px solid var(--vp-c-divider); }
+
+    .status-bar { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--vp-c-divider); background: var(--vp-c-bg-soft); color: var(--vp-c-text-2); margin-bottom: 12px; }
+    .status-bar strong { color: var(--vp-c-text-1); }
+    .skeleton { display: grid; gap: 12px; }
+    .skeleton-line { height: 12px; border-radius: 999px; background: linear-gradient(90deg, var(--vp-c-bg-mute) 25%, var(--vp-c-bg-soft) 37%, var(--vp-c-bg-mute) 63%); background-size: 400% 100%; animation: shimmer 1.2s ease-in-out infinite; }
+    @keyframes shimmer { 0% { background-position: 100% 0; } 100% { background-position: 0 0; } }
+
+    #to-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--vp-c-divider);
+      background: #fff;
+      color: var(--vp-c-brand);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    #to-top:focus-visible { outline: 2px solid rgba(59, 130, 246, 0.35); outline-offset: 2px; }
+    #to-top:hover { transform: translateY(-1px); }
+
+    @media (max-width: 1024px) {
+      .content { padding: 22px 18px 66px; }
+      .markdown-body { max-width: 56rem; }
+    }
+    @media (max-width: 900px) {
+      .main-wrapper { flex-direction: column; }
+      .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--vp-c-divider); padding: 12px 12px 8px; }
+      .sidebar-nav { position: relative; top: auto; }
+      .sidebar-nav ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-bottom: 8px; }
+      .sidebar-nav a { padding: 10px 12px; }
+      .content { padding: 16px 12px 58px; }
+      .markdown-body { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top-bar">
+      <a href="index.html">← 返回首页</a>
+      <div class="lang-toggle" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn" data-lang="zh">中文</button>
+        <button type="button" class="lang-btn" data-lang="en">English</button>
+      </div>
+    </div>
+    <div class="main-wrapper">
+      <aside class="sidebar">
+        <nav class="sidebar-nav">
+          <h2>文档目录</h2>
+          <ul>
+            <li><a href="plan.html" class="nav-link" data-key="Home">00 战略与业务目录</a></li>
+            <li><a href="plan.html#Section1" class="nav-link" data-key="Section1">01 执行摘要</a></li>
+            <li><a href="plan.html#Section2" class="nav-link" data-key="Section2">02 定位与愿景</a></li>
+            <li><a href="plan.html#Section3" class="nav-link" data-key="Section3">03 行业洞察与市场机会</a></li>
+            <li><a href="plan.html#Section4" class="nav-link" data-key="Section4">04 四大战略支柱</a></li>
+            <li><a href="plan.html#Section5" class="nav-link" data-key="Section5">05 核心业务架构</a></li>
+            <li><a href="plan.html#Section6" class="nav-link" data-key="Section6">06 商业模式与增长引擎</a></li>
+            <li><a href="plan.html#Section7" class="nav-link" data-key="Section7">07 全球扩张与合规战略</a></li>
+            <li><a href="plan.html#Section8" class="nav-link" data-key="Section8">08 未来展望与企业使命</a></li>
+          </ul>
+        </nav>
+      </aside>
+      <main class="content">
+        <div id="status" class="status-bar" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+        <article id="content" class="markdown-body"></article>
+      </main>
+    </div>
+    <footer class="footer">
+      <div>Asia Future Trading · © 2026</div>
+    </footer>
+  </div>
+
+  <script>
+    marked.setOptions({ gfm: true, breaks: true, headerIds: true });
+
+    const contentEl = document.querySelector('.markdown-body');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const statusEl = document.getElementById('status');
+
+    const langButtons = document.querySelectorAll('.lang-btn');
+    const DEFAULT_LANG = 'zh';
+
+    function getLang() {
+      return localStorage.getItem('aft_lang') || DEFAULT_LANG;
+    }
+
+    function setLang(lang) {
+      localStorage.setItem('aft_lang', lang);
+      langButtons.forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+      init();
+    }
+
+    function mdFileFromKey(key) {
+      // key: Home / Section1 / ... / Section8
+      const lang = getLang();
+      return (lang === 'en') ? (key + '.en.md') : (key + '.md');
+    }
+
+    let currentKey = 'Home';
+
+    function setActiveNav(key) {
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.dataset.key === key);
+      });
+    }
+
+    const fallback = {};
+
+    function setStatus(text, isError) {
+      if (!statusEl) return;
+      statusEl.hidden = false;
+      statusEl.innerHTML = isError ? `<strong>错误：</strong>${text}` : `<strong>提示：</strong>${text}`;
+    }
+
+    function showSkeleton() {
+      contentEl.setAttribute('aria-busy', 'true');
+      contentEl.innerHTML = `
+        <div class="skeleton" aria-hidden="true">
+          <div class="skeleton-line" style="width: 70%;"></div>
+          <div class="skeleton-line" style="width: 55%;"></div>
+          <div class="skeleton-line" style="width: 90%;"></div>
+          <div class="skeleton-line" style="width: 88%;"></div>
+          <div class="skeleton-line" style="width: 80%;"></div>
+          <div class="skeleton-line" style="width: 60%;"></div>
+        </div>
+      `;
+    }
+
+    function render(md) {
+      contentEl.innerHTML = marked.parse(md);
+      contentEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      contentEl.setAttribute('aria-busy', 'false');
+      if (statusEl) statusEl.hidden = true;
+    }
+
+    let currentController = null;
+    function loadMarkdown(key) {
+      if (currentController) currentController.abort();
+      currentController = new AbortController();
+
+      const file = mdFileFromKey(key);
+      showSkeleton();
+      setStatus('正在加载内容，请稍候…', false);
+
+      fetch(file, { signal: currentController.signal })
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+        .then(md => { render(md); setActiveNav(key); })
+        .catch(err => {
+          if (err && err.name === 'AbortError') return;
+          if (fallback[file]) {
+            render(fallback[file]);
+          } else {
+            setStatus(
+              '加载失败。请使用本地服务器访问该目录，例如：`python3 -m http.server 8080`，然后打开 `http://127.0.0.1:8080/plan.html`。',
+              true
+            );
+            contentEl.innerHTML = '<p style="margin-top:0;">加载失败。请检查是否使用了本地服务器。</p>';
+          }
+          setActiveNav(key);
+        });
+    }
+
+    function init() {
+      const hash = (location.hash || '').replace('#', '');
+      currentKey = hash || 'Home';
+      loadMarkdown(currentKey);
+    }
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const key = this.dataset.key;
+        // 使用 pushState 避免重复触发 hashchange，保证交互更顺滑
+        history.pushState(null, '', 'plan.html#' + key);
+        loadMarkdown(key);
+      });
+    });
+
+    langButtons.forEach(btn => {
+      btn.addEventListener('click', () => setLang(btn.dataset.lang));
+    });
+
+    // init language UI state
+    langButtons.forEach(b => b.classList.toggle('active', b.dataset.lang === getLang()));
+
+    window.addEventListener('hashchange', init);
+    window.addEventListener('popstate', init);
+    init();
+  </script>
+
+  <button id="to-top" type="button" aria-label="返回顶部">↑</button>
+  <script>
+    const toTopBtn = document.getElementById('to-top');
+    function toggleToTop() {
+      if (!toTopBtn) return;
+      toTopBtn.style.display = window.scrollY > 420 ? 'flex' : 'none';
+    }
+    toTopBtn && toTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    window.addEventListener('scroll', toggleToTop, { passive: true });
+    toggleToTop();
+  </script>
+</body>
+</html>
